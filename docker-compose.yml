@@ -1,0 +1,29 @@
+version: '3.9'
+services:
+  zipkin:
+    image: openzipkin/zipkin:2.23
+    ports:
+      - "9411:9411"
+
+  service-b:
+    build: ./service-b
+    container_name: service-b
+    environment:
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+      - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
+    depends_on:
+      - zipkin
+    ports:
+      - "8081:8081"
+
+  service-a:
+    build: ./service-a
+    container_name: service-a
+    environment:
+      - SERVICE_B_URL=http://service-b:8081/zipcode
+      - ZIPKIN_ENDPOINT=http://zipkin:9411/api/v2/spans
+    depends_on:
+      - service-b
+      - zipkin
+    ports:
+      - "8080:8080"

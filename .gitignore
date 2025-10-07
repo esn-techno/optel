@@ -1,0 +1,8 @@
+.env
+_Artefatos/
+tests/
+bin/
+vendor/
+*.exe
+*.log
+*.txt
