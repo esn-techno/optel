@@ -42,9 +42,16 @@ Para gerar sua chave de acesso (`WEATHER_API_KEY`), siga os passos:
 
 ---
 
-### ⚙️ Configuração
+## 📦 Instalação & Execução
 
-### Criando o arquivo `.env`
+### 1. Clone o repositório e suba os containers com Docker Compose:
+
+```bash
+git clone https://github.com/esn-techno/optel
+cd optel
+```
+
+### 2. Criando o arquivo `.env`
 
 Antes de executar o projeto, é necessário criar o arquivo `.env` com as variáveis de ambiente.  
 Um modelo padrão já está disponível no repositório com o nome `.env-example`.
@@ -55,33 +62,23 @@ Para utilizá-lo, copie o conteúdo para um novo arquivo `.env`:
 cp .env-example .env
 ```
 
----
-
 Em seguida, edite o arquivo e defina suas credenciais. A principal variável necessária é a chave da WeatherAPI:
 
 ```ini
-WEATHER_API_KEY="sua_chave_da_weatherapi_aqui"
+WEATHER_API_KEY=sua_chave_WeatherAPI_aqui
 ```
 
----
-
-
-## 📦 Instalação & Execução
-
-Clone o repositório e suba os containers com Docker Compose:
+### 3. Execute a aplicação
 
 ```bash
-# Clonar o projeto
-git clone https://github.com/esn-techno/optel
-cd optel
-
-# Subir os containers
 docker-compose up --build -d
-
-# Verificar se os serviços estão rodando
-docker-compose ps -a
 ```
 
+### 4. Verificar se os serviços estão rodando
+
+```bash
+docker-compose ps -a
+```
 ---
 
 ## 🔧 Acessar o painel Zipkin
